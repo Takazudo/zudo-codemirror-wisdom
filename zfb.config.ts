@@ -22,9 +22,9 @@ const directives = {
 export default defineConfig(
   zudoDoc({
     // Appearance layer only (scaffold light/dark pair). themePack is omitted
-    // on purpose: zudo-doc 10 resolves that to Graphite, the default pack.
-    // Do not pin "default" (now an alias of graphite) or list both in
-    // themePacks — that pair fails the build. "classic" is the old look.
+    // on purpose: zudo-doc resolves that to Graphite, the current default pack.
+    // Do not pin "default" (an alias of graphite) or list both in themePacks —
+    // that pair fails the build. "classic" is the previous look.
     colorScheme: "Default Dark",
     colorMode: {
       defaultMode: "dark",
@@ -114,20 +114,12 @@ export default defineConfig(
       head: '<script src="/assets/cm6-bundle.min.js"></script>',
     },
     versions: false,
-    claudeResources: {
-      claudeDir: ".claude",
-    },
-    // The claude-resources plugin generates these categories at build time from
-    // .claude/ + CLAUDE.md. It also emits claude-agents / claude-commands, so
-    // they are listed here too — all Claude content is default-locale-only (no
-    // JA fallback routes).
-    defaultLocaleOnlyPrefixes: [
-      "/docs/claude/",
-      "/docs/claude-md/",
-      "/docs/claude-skills/",
-      "/docs/claude-agents/",
-      "/docs/claude-commands/",
-    ],
+    // claudeResources was removed in zudo-doc 14. The claude-code preset
+    // publishes .claude/ and CLAUDE.md under /docs/claude/ (instructions,
+    // commands, skills, agents). scanRoot defaults to the project root, so
+    // the root CLAUDE.md is required. Generated output is default-locale-only.
+    docSources: [{ id: "claude", preset: "claude-code", root: ".claude" }],
+    defaultLocaleOnlyPrefixes: ["/docs/claude/"],
     footer: {
       links: [],
       copyright: `Copyright © ${new Date().getFullYear()} <a href="https://x.com/Takazudo" rel="nofollow noreferrer noopener" target="_blank">Takazudo</a>. Built with <a href="https://zudo-doc.takazudomodular.com/" rel="nofollow noreferrer noopener" target="_blank">zudo-doc</a>. Enjoy synth on <a href="https://takazudomodular.com/" rel="nofollow noreferrer noopener" target="_blank">Takazudo Modular</a>.`,
@@ -161,8 +153,9 @@ export default defineConfig(
     // Dev/preview port. zfb defaults to 3000; the generated CLAUDE.md and the
     // doc-history dev server assume 4321.
     port: 4321,
-    // Cloudflare Workers adapter — required for the Workers static-assets
-    // deploy and the package-owned api-ai-chat route. Bindings via wrangler.toml.
+    // Cloudflare Workers adapter. CI still deploys dist/ with wrangler.toml.
+    // zfb 9 preview reads cloudflare.config.ts and the packaged Build Output
+    // from `zfb-adapter-cloudflare package`, not `wrangler dev`.
     adapter: "@takazudo/zfb-adapter-cloudflare",
     // Wide home grid on `/` and every locale home. Replaces the former
     // host-reconstructed pages/index.tsx, which existed only because zudo-doc
