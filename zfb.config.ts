@@ -153,9 +153,8 @@ export default defineConfig(
     // Dev/preview port. zfb defaults to 3000; the generated CLAUDE.md and the
     // doc-history dev server assume 4321.
     port: 4321,
-    // Cloudflare Workers adapter. CI still deploys dist/ with wrangler.toml.
-    // zfb 9 preview reads cloudflare.config.ts and the packaged Build Output
-    // from `zfb-adapter-cloudflare package`, not `wrangler dev`.
+    // Cloudflare adapter — required for the Workers deploy. Bindings live in
+    // cloudflare.config.ts. zfb 9 packages the build and previews it with Workerd.
     adapter: "@takazudo/zfb-adapter-cloudflare",
     // Wide home grid on `/` and every locale home. Replaces the former
     // host-reconstructed pages/index.tsx, which existed only because zudo-doc

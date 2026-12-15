@@ -240,6 +240,6 @@ zfb.config.ts   # Site and build config
 ## CI/CD
 
 - PR checks: typecheck + build + Cloudflare Workers static assets preview
-- Main deploy: build -> `wrangler deploy` -> Cloudflare Workers + IFTTT notification
+- Main deploy: build -> package Cloudflare Build Output -> `cf deploy --prebuilt` -> Workers production + IFTTT notification
 - Hosting: **Cloudflare Workers static assets** (not Pages)
 - Secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `IFTTT_PROD_NOTIFY`
