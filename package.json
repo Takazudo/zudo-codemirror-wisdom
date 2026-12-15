@@ -5,17 +5,18 @@
   "type": "module",
   "packageManager": "pnpm@11.5.2",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26.13.1"
   },
   "scripts": {
     "build:cm6": "bash scripts/build-cm6-bundle.sh",
-    "dev": "run-p dev:zfb dev:history",
+    "dev": "run-parallel dev:zfb dev:history dev:sources",
     "dev:zfb": "zfb dev",
     "dev:zfb:network": "zfb dev --host 0.0.0.0",
-    "dev:network": "run-p dev:zfb:network dev:history",
+    "dev:network": "run-parallel dev:zfb:network dev:history dev:sources",
     "dev:history": "doc-history-server --port 4322 --content-dir src/content/docs --locale ja:src/content/docs-ja",
+    "dev:sources": "zudo-doc sources watch",
     "build": "pnpm build:cm6 && zfb build",
-    "preview": "zfb preview",
+    "preview": "zfb-adapter-cloudflare package --mode preview && zfb preview",
     "check": "zfb check",
     "check:html": "pnpm dlx html-validate \"dist/**/*.html\"",
     "check:pin-parity": "node scripts/check-pin-parity.mjs",
@@ -34,15 +35,14 @@
     "setup:doc-skill:both": "SKILL_NAME=codemirror-wisdom bash scripts/setup-doc-skill.sh --target both"
   },
   "dependencies": {
-    "@takazudo/zfb": "4.6.0",
-    "@takazudo/zfb-adapter-cloudflare": "4.6.0",
-    "@takazudo/zfb-md-wasm": "4.6.0",
-    "@takazudo/zfb-runtime": "4.6.0",
-    "@takazudo/zudo-doc": "^7.0.0",
-    "@takazudo/zudo-doc-history-server": "^7.0.0",
-    "diff": "^8.0.3",
+    "@takazudo/zfb": "9.0.3",
+    "@takazudo/zfb-adapter-cloudflare": "9.0.3",
+    "@takazudo/zfb-md-wasm": "9.0.3",
+    "@takazudo/zfb-runtime": "9.0.3",
+    "@takazudo/zudo-doc": "^17.0.1",
+    "@takazudo/zudo-doc-history-server": "^17.0.1",
+    "diff": "^8.0.4 || ^9.0.0",
     "katex": "^0.19.0",
-    "minisearch": "^7.2.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
@@ -59,11 +59,10 @@
     "@lezer/highlight": "^1.2.0",
     "@replit/codemirror-vim": "^6.3.0",
     "@types/diff": "^8.0.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
+    "cf": "1.1.0",
     "codemirror": "^6.0.0",
     "esbuild": "^0.28.0",
-    "npm-run-all2": "^7.0.2",
-    "pagefind": "^1.4.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.0",
     "wrangler": "4.85.0"

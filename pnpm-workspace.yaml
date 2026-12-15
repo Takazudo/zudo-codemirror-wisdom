@@ -1,13 +1,13 @@
+# pnpm 11+ defaults minimumReleaseAge to 1440 minutes. The exclude matcher does
+# not see this project's peer-nested lockfile keys, so the gate is off. Fresh
+# @takazudo releases install immediately. pnpm 12 reads trust and build settings
+# from this file; .npmrc keeps the same trust and hoist lines for pnpm 11.
+minimumReleaseAge: 0
+trustPolicyExclude:
+  - undici-types@6.21.0
 allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-# Exempt the first-party toolchain from pnpm's minimumReleaseAge supply-chain
-# gate (~24h). We deliberately track freshly-published @takazudo/* + create-zudo-doc
-# releases, which are routinely newer than the cutoff. NOTE: the lockfile verify
-# (`pnpm install --frozen-lockfile`, what CI runs) only honors NAME / glob patterns
-# here — the `name@version` entries pnpm auto-adds are ignored by that pass, so use
-# the scope glob instead.
-minimumReleaseAgeExclude:
-  - '@takazudo/*'
-  - create-zudo-doc
+publicHoistPattern:
+  - miniflare

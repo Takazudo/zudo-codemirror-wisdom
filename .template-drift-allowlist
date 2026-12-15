@@ -1,4 +1,5 @@
-# Intentional differences from published create-zudo-doc@7.0.0 base/i18n templates.
+# Intentional differences from the published create-zudo-doc base/i18n templates
+# that match the installed @takazudo/zudo-doc version.
 # Both doc route stubs include the generator's docHistory feature patch:
 # DocHistoryBoundary from doc-history-area, bound through defineChromeBindings.
 pages/docs/[[...slug]].tsx

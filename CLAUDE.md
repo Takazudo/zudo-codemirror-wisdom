@@ -4,7 +4,7 @@ Takazudo's personal CodeMirror 6 dev notes, built with zudo-doc (zfb stack, MDX,
 
 ## Runtime
 
-Use Node.js 24 (`>=24 <25`) and the pnpm version pinned in `package.json`.
+Use Node.js 26.13.1 or later and the pnpm version pinned in `package.json`.
 
 ## Commands
 
@@ -33,7 +33,7 @@ pnpm setup:doc-skill       # Generate codemirror-wisdom skill + symlink all skil
 
 **Bilingual rule**: When adding or modifying EN content, update the corresponding JA file in the same PR. Keep code blocks and `<HtmlPreview>` blocks identical between languages -- only translate surrounding prose. If a Japanese version does not yet exist, create it.
 
-**Exception**: Pages with `generated: true` in frontmatter (e.g., claude-resources auto-generated pages) do not require Japanese translations.
+**Exception**: Pages with `generated: true` in frontmatter (for example, docSources pages published from `.claude/` and `CLAUDE.md`) do not require Japanese translations.
 
 ## Content Categories
 
@@ -44,12 +44,7 @@ Top-level directories under `src/content/docs/`. Directories with header nav ent
 - `vim-mode/` - Vim mode integration
 - `extensions/` - CodeMirror extensions
 - `recipes/` - Real-world patterns and examples
-- `claude/` - Claude Code integration docs
-
-Auto-generated directories (no header nav entry, managed by claude-resources integration):
-
-- `claude-md/` - CLAUDE.md file documentation (`noPage: true`)
-- `claude-skills/` - Claude Skills documentation (`noPage: true`)
+- `claude/` - Claude Code reference generated from `.claude/` and `CLAUDE.md` (`docSources` preset `claude-code`). Not authored by hand. Sections live at `/docs/claude/instructions/`, `/docs/claude/commands/`, `/docs/claude/skills/`, and `/docs/claude/agents/`.
 
 ## Writing Docs
 
@@ -57,7 +52,7 @@ All documentation files use `.mdx` format with YAML frontmatter.
 
 ### Frontmatter Fields
 
-The docs frontmatter schema is provided by `@takazudo/zudo-doc` (v7 package default), wired via `zudoDoc()` in `zfb.config.ts`:
+The docs frontmatter schema is provided by `@takazudo/zudo-doc` (package default), wired via `zudoDoc()` in `zfb.config.ts`:
 
 | Field | Type | Required | Description |
 |---|---|---|---|
