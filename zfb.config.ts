@@ -103,6 +103,7 @@ export default defineConfig(
     designTokenPanel: false,
     tocMinDepth: 2,
     tocMaxDepth: 4,
+    chromeBindingsModule: "./src/chrome-bindings.ts",
     sidebarResizer: true,
     sidebarToggle: true,
     imageEnlarge: true,
