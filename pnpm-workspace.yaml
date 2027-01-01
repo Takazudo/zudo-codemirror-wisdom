@@ -4,6 +4,7 @@
 # from this file; .npmrc keeps the same trust and hoist lines for pnpm 11.
 minimumReleaseAge: 0
 trustPolicyExclude:
+  - '@takazudo/*'
   - undici-types@6.21.0
 allowBuilds:
   esbuild: true
